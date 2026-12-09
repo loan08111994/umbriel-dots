@@ -2,8 +2,6 @@
 
 # 🌒 umbriel-dots
 
-<sub><i>Nevil's personal rice — CachyOS · Umbriel compositor · Noctalia shell.</i></sub>
-
 ![Arch Linux](https://img.shields.io/badge/Arch-CachyOS-1793D1?logo=arch-linux&logoColor=white)
 ![Wayland](https://img.shields.io/badge/Wayland-Umbriel-00BFFF)
 ![Noctalia](https://img.shields.io/badge/Shell-Noctalia%20v5-purple)

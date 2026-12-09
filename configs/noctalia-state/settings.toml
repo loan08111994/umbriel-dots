@@ -20,6 +20,7 @@ order = [ "default" ]
     end = [ "audio_visualizer", "media", "tray", "group:g1" ]
     font_family = "Maple Mono NF CN"
     icon_color = "#FFFFFF"
+    layer = "auto"
     margin_ends = 0
     padding = 13
     position = "left"

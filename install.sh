@@ -197,8 +197,8 @@ command -v noctalia >/dev/null || warn "noctalia not found in PATH — install i
 # ==============================================================================
 if [[ "$(ask "Install missing packages?")" == "y" ]]; then
     # --- 1) Repo packages qua pacman (CachyOS repo có sẵn umbriel/noctalia!) ---
-    readonly BIN_LIST=(nvim kitty fastfetch cava btop yazi rmpc mpd mpv fish starship rsync git shellcheck umbriel noctalia quickshell xwayland-satellite nwg-look zsh fcitx5 fcitx5-configtool fzf sddm qt6-5compat qt6-svg qt6-multimedia qt6-multimedia-ffmpeg gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly node gpu-screen-recorder slurp socat mpvpaper cliphist wl-copy wtype)
-    readonly PKG_LIST=(neovim kitty fastfetch cava btop yazi rmpc mpd mpv fish starship rsync git shellcheck umbriel noctalia quickshell xwayland-satellite nwg-look zsh fcitx5 fcitx5-configtool fzf sddm qt6-5compat qt6-svg qt6-multimedia qt6-multimedia-ffmpeg gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly nodejs gpu-screen-recorder slurp socat mpvpaper cliphist wl-clipboard wtype)
+    readonly BIN_LIST=(nvim kitty fastfetch cava btop yazi rmpc mpd mpv fish starship rsync git shellcheck umbriel noctalia quickshell xwayland-satellite nwg-look zsh fcitx5 fcitx5-configtool fzf sddm qt6-5compat qt6-svg qt6-multimedia qt6-multimedia-ffmpeg gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly node gpu-screen-recorder slurp socat mpvpaper cliphist wl-copy wtype luciole)
+    readonly PKG_LIST=(neovim kitty fastfetch cava btop yazi rmpc mpd mpv fish starship rsync git shellcheck umbriel noctalia quickshell xwayland-satellite nwg-look zsh fcitx5 fcitx5-configtool fzf sddm qt6-5compat qt6-svg qt6-multimedia qt6-multimedia-ffmpeg gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly nodejs gpu-screen-recorder slurp socat mpvpaper cliphist wl-clipboard wtype luciole)
     MISSING_PKGS=()
     for i in "${!BIN_LIST[@]}"; do
         command -v "${BIN_LIST[$i]}" >/dev/null 2>&1 || MISSING_PKGS+=("${PKG_LIST[$i]}")
@@ -225,13 +225,13 @@ if [[ "$(ask "Install missing packages?")" == "y" ]]; then
     fi
 
     # --- 2) AUR fallback qua paru: chỉ những gì pacman KHÔNG có ---
-    # Trên Arch thường (không có repo CachyOS) → dùng bản -git; GUI apps chỉ có AUR
+    # Trên Arch thường (không có repo CachyOS) → dùng bản -git; GUI apps còn lại chỉ có AUR
     readonly FALLBACK_BINS=(umbriel noctalia xdg-desktop-portal-umbriel quickshell)
     readonly FALLBACK_PKGS=(umbriel-git noctalia-git xdg-desktop-portal-umbriel-git quickshell)
     # Package "thay thế" cũng tính là đã cài (portal không có binary, -git/stable đều được)
     readonly FALLBACK_ALT_PKGS=("" "" "xdg-desktop-portal-umbriel-git" "quickshell")
     # nodejs ở BIN_LIST: bắt buộc để build spicetify-cli (pnpm postinstall gọi `node`)
-    readonly GUI_AUR_PKGS=(visual-studio-code-bin zen-browser-bin helium-browser-bin spotify obsidian-bin fcitx5-lotus-bin luciole-git spicetify-cli)
+    readonly GUI_AUR_PKGS=(visual-studio-code-bin zen-browser-bin helium-browser-bin spotify obsidian-bin fcitx5-lotus-bin spicetify-cli)
     AUR_MISSING=()
     for i in "${!FALLBACK_BINS[@]}"; do
         command -v "${FALLBACK_BINS[$i]}" >/dev/null 2>&1 && continue

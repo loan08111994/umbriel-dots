@@ -20,7 +20,8 @@
 | **qylock** lockscreen + SDDM | `Mod+Alt+L` lockscreen; SDDM login uses the **same qylock theme** (theme tracked in `configs/qylock/theme`, currently `R1999_1`) |
 | **MikuPlymouth** | Miku boot splash with rotating clips (`miku-rotate.timer` rotates all 37 clips) |
 | **fcitx5 + Lotus** | Vietnamese input, Wayland-native — see section below |
-| **zsh + Powerlevel10k**, fish, bash | All 3 shells tracked + IM env vars |
+| **zsh + Powerlevel10k**, fish, bash | All 3 shells tracked + IM env vars; zsh (`cachyos-zsh-config`) loads `zsh-autosuggestions` + `zsh-syntax-highlighting` |
+| **Sonora** | Music streaming client (AUR `sonora-bin`), pinned in the Noctalia launcher |
 | **YAMIS icons** | Tracked in `icons/YAMIS/` (upstream gone); GTK3/4 + Qt default |
 | **pokefetch** | Pokémon GIF (649, color-matched to wallpaper) via `poke-pick`, called by fish; assets in `local/` (needs `python-pillow`) |
 | kitty, fastfetch, cava, btop, nvim, yazi, rmpc, mpd, mpv... | Full desktop config set |

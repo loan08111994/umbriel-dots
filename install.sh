@@ -205,7 +205,8 @@ if [[ "$(ask "Install missing packages?")" == "y" ]]; then
     done
     # Packages không có binary riêng — check trực tiếp bằng pacman -Q
     readonly DIRECT_PKGS=(xdg-desktop-portal-umbriel fcitx5-gtk fcitx5-qt cachyos-zsh-config \
-        gvfs udisks2 xdg-terminal-exec python python-pillow)
+        gvfs udisks2 xdg-terminal-exec python python-pillow \
+        zsh-autosuggestions zsh-syntax-highlighting)
     for p in "${DIRECT_PKGS[@]}"; do
         pacman -Q "$p" >/dev/null 2>&1 || MISSING_PKGS+=("$p")
     done
@@ -231,7 +232,7 @@ if [[ "$(ask "Install missing packages?")" == "y" ]]; then
     # Package "thay thế" cũng tính là đã cài (portal không có binary, -git/stable đều được)
     readonly FALLBACK_ALT_PKGS=("" "" "xdg-desktop-portal-umbriel-git" "quickshell")
     # nodejs ở BIN_LIST: bắt buộc để build spicetify-cli (pnpm postinstall gọi `node`)
-    readonly GUI_AUR_PKGS=(visual-studio-code-bin zen-browser-bin helium-browser-bin spotify obsidian-bin fcitx5-lotus-bin spicetify-cli)
+    readonly GUI_AUR_PKGS=(visual-studio-code-bin zen-browser-bin helium-browser-bin spotify obsidian-bin fcitx5-lotus-bin spicetify-cli sonora-bin)
     AUR_MISSING=()
     for i in "${!FALLBACK_BINS[@]}"; do
         command -v "${FALLBACK_BINS[$i]}" >/dev/null 2>&1 && continue

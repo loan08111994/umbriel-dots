@@ -206,7 +206,8 @@ if [[ "$(ask "Install missing packages?")" == "y" ]]; then
     # Packages không có binary riêng — check trực tiếp bằng pacman -Q
     readonly DIRECT_PKGS=(xdg-desktop-portal-umbriel fcitx5-gtk fcitx5-qt cachyos-zsh-config \
         gvfs udisks2 xdg-terminal-exec python python-pillow \
-        zsh-autosuggestions zsh-syntax-highlighting)
+        zsh-autosuggestions zsh-syntax-highlighting \
+        gnome-keyring libsecret)
     for p in "${DIRECT_PKGS[@]}"; do
         pacman -Q "$p" >/dev/null 2>&1 || MISSING_PKGS+=("$p")
     done

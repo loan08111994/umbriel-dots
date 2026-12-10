@@ -401,7 +401,6 @@ show_location = false
     default_view = "pinned"
     ignore_mouse = true
     layout = "simple"
-    pinned = [ "helium", "yazi", "nvim", "rmpc", "spotify" ]
     show_session_button = false
     show_settings_button = false
     width = 610

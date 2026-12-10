@@ -67,6 +67,7 @@ readonly EXTRA_FILES=(
     "$HOME/.config/qylock/theme:$REPO_DIR/configs/qylock/theme"
     "$LIVE_CONFIG/mimeapps.list:$REPO_DIR/configs/mimeapps.list"
     "$LIVE_CONFIG/xdg-terminals.list:$REPO_DIR/configs/xdg-terminals.list"
+    "$HOME/.local/bin/poke-pick:$REPO_DIR/local/bin/poke-pick"
 )
 
 readonly GREEN='\033[0;32m'
@@ -117,6 +118,12 @@ fi
 if [ -d "$HOME/.local/share/icons/YAMIS" ]; then
     mkdir -p "$REPO_DIR/icons/YAMIS"
     rsync -a --delete "$HOME/.local/share/icons/YAMIS/" "$REPO_DIR/icons/YAMIS/"
+fi
+
+# Pokefetch GIFs (mirror ngược — poke-pick chọn GIF khớp màu wallpaper)
+if [ -d "$HOME/.local/share/poke-gifs" ]; then
+    mkdir -p "$REPO_DIR/local/share/poke-gifs"
+    rsync -a --delete "$HOME/.local/share/poke-gifs/" "$REPO_DIR/local/share/poke-gifs/"
 fi
 
 # Font tự thêm cho qylock themes (upstream bỏ trống font/) — mirror ngược

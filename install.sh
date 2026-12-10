@@ -205,7 +205,7 @@ if [[ "$(ask "Install missing packages?")" == "y" ]]; then
     done
     # Packages không có binary riêng — check trực tiếp bằng pacman -Q
     readonly DIRECT_PKGS=(xdg-desktop-portal-umbriel fcitx5-gtk fcitx5-qt cachyos-zsh-config \
-        gvfs udisks2 xdg-terminal-exec)
+        gvfs udisks2 xdg-terminal-exec python python-pillow)
     for p in "${DIRECT_PKGS[@]}"; do
         pacman -Q "$p" >/dev/null 2>&1 || MISSING_PKGS+=("$p")
     done
@@ -290,6 +290,12 @@ done
 # bash too
 [ -f "$HOME/.bashrc" ] && cp -a "$HOME/.bashrc" "$BACKUP_DIR/"
 [ -f "$HOME/.bash_profile" ] && cp -a "$HOME/.bash_profile" "$BACKUP_DIR/"
+# pokefetch assets
+[ -f "$HOME/.local/bin/poke-pick" ] && cp -a "$HOME/.local/bin/poke-pick" "$BACKUP_DIR/" || true
+if [ -d "$HOME/.local/share/poke-gifs" ]; then
+    mkdir -p "$BACKUP_DIR/poke-gifs"
+    rsync -a "$HOME/.local/share/poke-gifs/" "$BACKUP_DIR/poke-gifs/"
+fi
 # Noctalia state (settings thật sự của `noctalia settings` UI)
 if [ -d "$HOME/.local/state/noctalia" ]; then
     mkdir -p "$BACKUP_DIR/noctalia-state"
@@ -368,6 +374,15 @@ if [ -d "$REPO_DIR/icons/YAMIS" ]; then
     mkdir -p "$HOME/.local/share/icons"
     rsync -a --delete "$REPO_DIR/icons/YAMIS/" "$HOME/.local/share/icons/YAMIS/"
     ok "$HOME/.local/share/icons/YAMIS"
+fi
+
+# pokefetch — Pokémon GIF khớp màu wallpaper, dùng bởi fish function `pokefetch`
+if [ -f "$REPO_DIR/local/bin/poke-pick" ]; then
+    log "Installing pokefetch assets..."
+    mkdir -p "$HOME/.local/bin" "$HOME/.local/share/poke-gifs"
+    install -m 0755 "$REPO_DIR/local/bin/poke-pick" "$HOME/.local/bin/poke-pick"
+    rsync -a "$REPO_DIR/local/share/poke-gifs/" "$HOME/.local/share/poke-gifs/"
+    ok "pokefetch: ~/.local/bin/poke-pick + $(ls "$HOME/.local/share/poke-gifs" | wc -l) GIF"
 fi
 
 # kdeglobals: [Icons] chỉ icon theme cho Qt/KDE apps (GTK đã set trong settings.ini)
